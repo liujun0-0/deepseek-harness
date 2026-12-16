@@ -137,6 +137,8 @@ try {
             Write-Host '[2/5] 安装依赖...'
             Install-Dependencies
             Write-Host '[3/5] 清理构建产物...'
+            & $Node (Join-Path $PSScriptRoot 'backup-retired-packages.mjs') $ProjectDirectory $RuntimeDirectory
+            if ($LASTEXITCODE -ne 0) { throw 'Unable to back up retired package directories.' }
             Invoke-Pnpm @('run','clean')
             Write-Host '[4/5] 构建项目并检查...'
             Invoke-Pnpm @('run','build')
